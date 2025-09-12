@@ -1,7 +1,7 @@
-# 🛑 Indian Traffic Sign Detection using Faster R-CNN
+# Indian Traffic Sign Detection using Faster R-CNN
 This project implements a deep learning model for detecting Indian traffic signboards using Faster R-CNN. The model is trained on a custom dataset annotated in COCO format and aims to accurately localize and classify various traffic signs under real-world conditions.
 
-# 🚦 Project Overview
+# Project Overview
 Model: Faster R-CNN with ResNet-50 + FPN backbone
 
 Framework: PyTorch (Torchvision Models)
@@ -12,28 +12,28 @@ Goal: Object detection (bounding box + class)
 
 Use Case: Intelligent Transport Systems, Driver Assistance, Traffic Monitoring
 
-🗂️ Dataset Summary
-📦 Total Images: 7,833
+Dataset Summary
+Total Images: 7,833
 
-📁 Splits: train/, valid/, test/
+Splits: train/, valid/, test/
 
-🏷️ Classes: 56 Indian traffic sign types (e.g., No Entry, U-Turn, Speed Limits, School Ahead)
+Classes: 56 Indian traffic sign types (e.g., No Entry, U-Turn, Speed Limits, School Ahead)
 
 Annotation Format:
 Format: COCO JSON
 
 Each image has multiple objects annotated with bounding boxes and class labels
 
-🧠 Model Architecture
-📌 Base: fasterrcnn_resnet50_fpn(pretrained=True)
+Model Architecture
+Base: fasterrcnn_resnet50_fpn(pretrained=True)
 
-🔄 Transfer Learning: COCO weights fine-tuned on traffic sign dataset
+Transfer Learning: COCO weights fine-tuned on traffic sign dataset
 
-🎯 Detection Head: Updated to match 56 traffic sign classes
+Detection Head: Updated to match 56 traffic sign classes
 
-🧱 FPN (Feature Pyramid Network): Helps detect signs of various scales
+FPN (Feature Pyramid Network): Helps detect signs of various scales
 
-⚙️ Training Configuration
+Training Configuration
 Parameter	Value
 Optimizer	SGD
 Learning Rate	0.005
@@ -44,16 +44,16 @@ Batch Size	4
 Image Size	512×512
 Augmentations	Flip, Rotation, Blur, Brightness
 
-💾 Checkpoints saved after every epoch to /checkpoints/
-✅ Final model stored at Trained_Models/final_frcnn_model.pth
+Checkpoints saved after every epoch to /checkpoints/
+Final model stored at Trained_Models/final_frcnn_model.pth
 
-📈 Evaluation Results
+Evaluation Results
 Evaluation was done on the test set (15% split). 
 
-📊 Visual results show consistent detection even with occlusion, blur, and small-scale signs.
+Visual results show consistent detection even with occlusion, blur, and small-scale signs.
 
 
-# 🚀 How to Run
+# How to Run
 
 ## Clone the repo:
 ```
@@ -73,7 +73,7 @@ python train.py
 ```
 python predict.py --image your_image.jpg
 ```
-## 📦 Directory Structure
+## Directory Structure
 ```
 ├── train.py # Model training script
 ├── predict.py # Inference on single image
@@ -84,11 +84,11 @@ python predict.py --image your_image.jpg
 │ └── final_frcnn_model.pth # Final trained model
 ├── README.md
 ```
-## 📜 License
+## License
 This project is licensed under the MIT License.
 The dataset is also MIT-licensed and publicly available on Roboflow & Kaggle.
 
-## 🙋‍♂️ Author
+## Author
 Hemanth Ande
 B.Tech CSE (AI & ML)
 DRK Institute of Science and Technology
@@ -100,7 +100,7 @@ Kaggle: [@HemanthAnde](https://www.kaggle.com/hemanthande24)
 Roboflow Dataset: [Indian Traffic Signboards](https://app.roboflow.com/hemanth-dtwzo/indian-traffic-signboards-zcmku-pug8l/2)
 
 # DATASET
-# 🛑 Indian Traffic Signboards Dataset (v2) - COCO Format
+# Indian Traffic Signboards Dataset (v2) - COCO Format
 
 This dataset contains **7,833 labeled images** of **Indian traffic signboards**, prepared for object detection tasks and exported in **COCO format** using [Roboflow](https://roboflow.com). It’s ideal for training models such as **Faster R-CNN**, **YOLOv8 (with COCO loader)**, and **Detectron2**.
 
@@ -109,7 +109,7 @@ This dataset contains **7,833 labeled images** of **Indian traffic signboards**,
 Kaggle Dataset Link:
 - https://www.kaggle.com/datasets/hemanthande24/custom-indian-traffic-sign-dataset-coco
 
-## 📁 Dataset Structure
+## Dataset Structure
 
 The dataset includes:
 
@@ -127,13 +127,13 @@ Each JSON annotation file includes:
 
 ---
 
-## 🏷️ Classes (56 Total)
+## Classes (56 Total)
 
 See full distribution below.
 
 ---
 
-## 📊 Class Distribution
+## Class Distribution
 
 The dataset includes the following traffic sign classes and the number of annotations per class:
 
@@ -202,17 +202,17 @@ The dataset includes the following traffic sign classes and the number of annota
 
 To improve model generalization, each image was augmented with the following:
 
-- ✅ 50% probability of horizontal flip  
-- ✅ Random 90° rotation (none, clockwise, counter-clockwise)  
-- ✅ Random rotation between −15° and +15°  
-- ✅ Brightness variation between −15% and +15%  
-- ✅ Gaussian blur (0 to 2.5 px)
+- 50% probability of horizontal flip  
+- Random 90° rotation (none, clockwise, counter-clockwise)  
+- Random rotation between −15° and +15°  
+- Brightness variation between −15% and +15%  
+- Gaussian blur (0 to 2.5 px)
 
 Each original image was augmented to create 3 versions, resulting in **7,833 total images**.
 
 ---
 
-## ⚙️ Preprocessing
+## Preprocessing
 
 - Auto-orientation (EXIF stripped)
 - All images resized to **512×512 pixels** using stretch scaling
@@ -220,7 +220,7 @@ Each original image was augmented to create 3 versions, resulting in **7,833 tot
 
 ---
 
-## 📅 Dataset Details
+## Dataset Details
 
 - Version: v2  
 - Created: June 16, 2025  
@@ -231,7 +231,7 @@ Each original image was augmented to create 3 versions, resulting in **7,833 tot
 
 ---
 
-## 📜 License
+## License
 
 **MIT License**  
 This dataset is free for personal, academic, and commercial use. You may use, modify, and redistribute it under the terms of the MIT license.
@@ -240,7 +240,7 @@ This dataset is free for personal, academic, and commercial use. You may use, mo
 
 ---
 
-## 🙋‍♂️ About the Author
+## About the Author
 
 **Hemanth Ande**  
 - B.Tech CSE (AI & ML)  
