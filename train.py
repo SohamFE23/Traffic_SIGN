@@ -1,10 +1,10 @@
-
-CHECKPOINT_DIR = "checkpoints"
-FINAL_MODEL_PATH = "Trained_Models/final_frcnn_model.pth"
-
+from pathlib import Path
 import os
-os.makedirs(CHECKPOINT_DIR, exist_ok=True)
+import sys
 
+ROOT_DIR = Path(__file__).resolve().parent
+CHECKPOINT_DIR = ROOT_DIR / "checkpoints"
+FINAL_MODEL_PATH = ROOT_DIR / "Trained_Models" / "final_frcnn_model.pth"
 
 import torch
 import torchvision
@@ -16,11 +16,28 @@ from torchvision.transforms import functional as F
 import torchvision.transforms as T
 from tqdm import tqdm
 import os
-DATASET_ROOT = "traffic_dataset"
-TRAIN_IMG_DIR = os.path.join(DATASET_ROOT, "train")
-VAL_IMG_DIR = os.path.join(DATASET_ROOT, "valid")
-TRAIN_ANN_FILE = os.path.join(TRAIN_IMG_DIR, "_annotations.coco.json")
-VAL_ANN_FILE = os.path.join(VAL_IMG_DIR, "_annotations.coco.json")
+
+if not torch.cuda.is_available():
+    raise RuntimeError(
+        f"CUDA is unavailable in {sys.executable} "
+        f"(PyTorch {torch.__version__}, CUDA build {torch.version.cuda}). "
+        "Install the CUDA-enabled dependencies from requirements.txt and run "
+        "training with that same Python interpreter."
+    )
+
+device = torch.device("cuda:0")
+torch.cuda.init()
+print(f"Using GPU: {torch.cuda.get_device_name(device)}")
+print(f"PyTorch CUDA build: {torch.version.cuda}")
+
+os.makedirs(CHECKPOINT_DIR, exist_ok=True)
+os.makedirs(os.path.dirname(FINAL_MODEL_PATH), exist_ok=True)
+
+DATASET_ROOT = ROOT_DIR / "traffic_dataset"
+TRAIN_IMG_DIR = DATASET_ROOT / "train"
+VAL_IMG_DIR = DATASET_ROOT / "valid"
+TRAIN_ANN_FILE = TRAIN_IMG_DIR / "_annotations.coco.json"
+VAL_ANN_FILE = VAL_IMG_DIR / "_annotations.coco.json"
 
 
 class ComposeTransform:
@@ -69,11 +86,8 @@ transform = ComposeTransform([ToTensor()])
 train_dataset = CocoDataset(TRAIN_IMG_DIR, TRAIN_ANN_FILE, transforms=transform)
 val_dataset = CocoDataset(VAL_IMG_DIR, VAL_ANN_FILE, transforms=transform)
 
-train_loader = DataLoader(train_dataset, batch_size=4, shuffle=True, collate_fn=lambda x: tuple(zip(*x)))
-val_loader = DataLoader(val_dataset, batch_size=4, shuffle=False, collate_fn=lambda x: tuple(zip(*x)))
-
-
-device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+train_loader = DataLoader(train_dataset, batch_size=1, shuffle=True, collate_fn=lambda x: tuple(zip(*x)))
+val_loader = DataLoader(val_dataset, batch_size=1, shuffle=False, collate_fn=lambda x: tuple(zip(*x)))
 
 num_classes = len(train_dataset.coco.getCatIds()) + 1  # +1 for background
 
@@ -84,11 +98,6 @@ model.to(device)
 
 params = [p for p in model.parameters() if p.requires_grad]
 optimizer = torch.optim.SGD(params, lr=0.005, momentum=0.9, weight_decay=0.0005)
-if torch.cuda.is_available():
-    print("🚀 GPU is available and will be used.")
-    print("GPU Name:", torch.cuda.get_device_name(0))
-else:
-    print("⚠️ GPU not available, using CPU.")
 
 
 start_epoch = 0
@@ -98,7 +107,7 @@ if os.path.exists(CHECKPOINT_DIR):
     if ckpts:
         ckpts.sort()
         latest_ckpt = os.path.join(CHECKPOINT_DIR, ckpts[-1])
-        checkpoint = torch.load(latest_ckpt)
+        checkpoint = torch.load(latest_ckpt, map_location=device)
         model.load_state_dict(checkpoint['model'])
         optimizer.load_state_dict(checkpoint['optimizer'])
         start_epoch = checkpoint['epoch'] + 1

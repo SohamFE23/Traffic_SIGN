@@ -55,6 +55,17 @@ Visual results show consistent detection even with occlusion, blur, and small-sc
 
 # How to Run
 
+## Train a YOLO model
+The dataset annotations are provided as COCO JSON. Convert them to YOLO label files once:
+```
+python convert_coco_to_yolo.py
+```
+Then install Ultralytics and train using the generated `data.yaml`:
+```
+pip install ultralytics
+yolo detect train model=yolo11n.pt data=data.yaml epochs=100 imgsz=640
+```
+
 ## Clone the repo:
 ```
 git clone https://github.com/Hemu-29/Indian-Traffic-Sign-Detection.git
